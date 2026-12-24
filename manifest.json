@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "BEA Type Auto-Typer",
+  "version": "1.0",
+  "description": "Auto-types the BEA Type typing test (beatype.co.uk/typing-test) at a chosen WPM.",
+  "permissions": ["storage", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Auto-Type the test"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://beatype.co.uk/typing-test*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-autotype": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "Start/stop auto-typing on BEA Type"
+    }
+  }
+}
